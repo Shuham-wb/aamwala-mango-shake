@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aamwala Mango Shake 🥭 – Mumbai's Finest Since 1987</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Baloo+2:wght@400;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --mango: #FF9500;
+    --mango-deep: #E07000;
+    --mango-light: #FFD580;
+    --cream: #FFF8E7;
+    --saffron: #F4890B;
+    --green: #2D7D2D;
+    --green-light: #4CAF50;
+    --brown: #5D3A1A;
+    --text-dark: #1A0A00;
+    --text-mid: #4A2800;
+    --red: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Baloo 2', cursive;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ---- FLOATING PARTICLES ---- */
+  .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.18;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ---- NAVBAR ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,10,0,0.92);
+    backdrop-filter: blur(12px);
+    padding: 0.7rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--saffron);
+  }
+  .nav-logo {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.6rem;
+    color: var(--mango);
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(255,149,0,0.5);
+  }
+  .nav-logo span { color: #FFF8E7; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    color: #FFD580; font-size: 0.95rem; text-decoration: none;
+    font-weight: 600; letter-spacing: 0.5px; transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 100%;
+    height: 2px; background: var(--saffron); transition: right 0.3s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-links a:hover::after { right: 0; }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative; min-height: 100vh;
+    background: linear-gradient(160deg, #1A0A00 0%, #3D1500 40%, #6B2800 70%, #8B3A00 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; padding-top: 60px;
+  }
+
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%; opacity: 0.08;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.08; }
+    50% { transform: scale(1.15); opacity: 0.15; }
+  }
+
+  .hero-tree {
+    position: absolute; right: -40px; bottom: 0;
+    width: 420px; opacity: 0.9;
+    animation: sway 6s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    text-align: center; padding: 2rem;
+    animation: heroReveal 1s ease forwards;
+    opacity: 0; transform: translateY(40px);
+  }
+  @keyframes heroReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--saffron);
+    color: #1A0A00;
+    font-size: 0.85rem; font-weight: 700;
+    padding: 0.3rem 1.2rem; border-radius: 50px;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: badgePop 0.6s 0.5s ease both;
+  }
+  @keyframes badgePop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  .hero h1 {
+    font-family: 'Yatra One', cursive;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    color: #FFF8E7;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 30px rgba(255,149,0,0.4);
+  }
+  .hero h1 .accent { color: var(--mango); }
+
+  .hero-sub {
+    font-family: 'Kalam', cursive;
+    font-size: 1.4rem; color: var(--mango-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-hindi {
+    font-size: 1.1rem; color: rgba(255,213,128,0.7);
+    margin-bottom: 2rem; font-weight: 600;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF9500, #E07000);
+    color: #1A0A00; font-weight: 700; font-size: 1rem;
+    padding: 0.8rem 2rem; border: none; border-radius: 50px;
+    cursor: pointer; font-family: 'Baloo 2', cursive;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 25px rgba(255,149,0,0.5);
+    letter-spacing: 0.5px;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 35px rgba(255,149,0,0.6); }
+  .btn-outline {
+    background: transparent;
+    color: var(--mango-light); font-weight: 700; font-size: 1rem;
+    padding: 0.8rem 2rem; border: 2px solid var(--saffron); border-radius: 50px;
+    cursor: pointer; font-family: 'Baloo 2', cursive;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--saffron); color: #1A0A00; transform: translateY(-2px); }
+
+  .hero-glass-wrap {
+    position: relative; display: inline-block; margin-bottom: 1.5rem;
+    animation: glassBounce 2s ease-in-out infinite;
+  }
+  @keyframes glassBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,213,128,0.6); font-size: 0.8rem; font-weight: 600;
+    animation: fadeIn 2s 1.5s both;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .scroll-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--saffron);
+    animation: scrollDot 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollDot {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(12px); opacity: 0.3; }
+  }
+
+  /* ---- MARQUEE STRIP ---- */
+  .strip {
+    background: var(--saffron);
+    padding: 0.5rem 0; overflow: hidden;
+    position: relative; z-index: 2;
+  }
+  .strip-inner {
+    display: flex; gap: 2rem; white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .strip-item {
+    font-weight: 700; color: #1A0A00; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    letter-spacing: 0.5px;
+  }
+  .strip-dot { width: 6px; height: 6px; border-radius: 50%; background: #1A0A00; }
+
+  /* ---- SECTION GENERAL ---- */
+  section {
+    position: relative; z-index: 1; padding: 5rem 2rem;
+  }
+  .section-label {
+    font-size: 0.8rem; font-weight: 700; color: var(--saffron);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 0.5rem; text-align: center;
+  }
+  .section-title {
+    font-family: 'Yatra One', cursive;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center; margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+  .section-desc {
+    text-align: center; color: var(--text-mid);
+    max-width: 560px; margin: 0 auto 3rem;
+    font-size: 1.05rem; line-height: 1.7;
+  }
+
+  /* ---- ABOUT ---- */
+  .about { background: #FFF4D6; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; max-width: 1000px; margin: 0 auto;
+    align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-wrap .big-mango {
+    width: 100%; max-width: 380px; display: block; margin: 0 auto;
+    animation: floatMango 3s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(255,149,0,0.4));
+  }
+  @keyframes floatMango { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-15px) rotate(3deg)} }
+
+  .about-badge-wrap {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--green); color: white;
+    border-radius: 50%; width: 80px; height: 80px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.85rem; text-align: center; line-height: 1.2;
+    box-shadow: 0 6px 20px rgba(45,125,45,0.4);
+    animation: spin-badge 8s linear infinite;
+  }
+  @keyframes spin-badge { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+  .about-badge-inner { animation: counter-spin 8s linear infinite; text-align: center; }
+  @keyframes counter-spin { 0%{transform:rotate(0)} 100%{transform:rotate(-360deg)} }
+
+  .about-text h3 {
+    font-family: 'Yatra One', cursive;
+    font-size: 2rem; color: var(--brown); margin-bottom: 1rem;
+  }
+  .about-text p {
+    color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem;
+  }
+  .about-stats {
+    display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .stat-box {
+    background: white; border-radius: 16px; padding: 1rem 1.2rem;
+    text-align: center; flex: 1; min-width: 90px;
+    box-shadow: 0 4px 20px rgba(255,149,0,0.15);
+    border: 1px solid rgba(255,149,0,0.2);
+    transition: transform 0.3s;
+  }
+  .stat-box:hover { transform: translateY(-5px); }
+  .stat-num { font-family: 'Yatra One', cursive; font-size: 1.8rem; color: var(--mango-deep); }
+  .stat-lbl { font-size: 0.78rem; color: var(--text-mid); font-weight: 600; margin-top: 2px; }
+
+  /* ---- MENU ---- */
+  .menu { background: var(--text-dark); }
+  .menu .section-title { color: var(--mango-light); }
+  .menu .section-label { color: var(--saffron); }
+  .menu .section-desc { color: rgba(255,213,128,0.7); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .menu-card {
+    background: rgba(255,149,0,0.05);
+    border: 1px solid rgba(255,149,0,0.2);
+    border-radius: 20px; padding: 1.8rem 1.4rem;
+    text-align: center; position: relative; overflow: hidden;
+    cursor: pointer; transition: all 0.35s;
+  }
+  .menu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,149,0,0.1), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .menu-card:hover { transform: translateY(-8px); border-color: var(--saffron); box-shadow: 0 15px 40px rgba(255,149,0,0.25); }
+  .menu-card:hover::before { opacity: 1; }
+
+  .menu-icon {
+    font-size: 3rem; margin-bottom: 0.8rem; display: block;
+    animation: wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)} }
+
+  .menu-name {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.3rem; color: var(--mango-light); margin-bottom: 0.4rem;
+  }
+  .menu-desc { font-size: 0.85rem; color: rgba(255,213,128,0.6); margin-bottom: 1rem; line-height: 1.5; }
+  .menu-price {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--mango), var(--mango-deep));
+    color: #1A0A00; font-weight: 800; font-size: 1rem;
+    padding: 0.3rem 1.2rem; border-radius: 50px;
+  }
+  .menu-badge-new {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--green); color: white;
+    font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem;
+    border-radius: 50px; letter-spacing: 0.5px;
+  }
+  .menu-badge-hot {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--red); color: white;
+    font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem;
+    border-radius: 50px; letter-spacing: 0.5px;
+  }
+
+  /* ---- PROCESS ---- */
+  .process { background: #FFF8E7; }
+  .process-steps {
+    display: flex; gap: 0; max-width: 900px; margin: 0 auto;
+    position: relative; align-items: flex-start;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .process-step {
+    flex: 1; min-width: 180px; text-align: center;
+    position: relative; padding: 0 1rem;
+  }
+  .step-num {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--mango), var(--mango-deep));
+    color: #1A0A00; font-weight: 800; font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 6px 20px rgba(255,149,0,0.4);
+    animation: stepBounce 2s ease-in-out infinite;
+  }
+  .process-step:nth-child(1) .step-num { animation-delay: 0s; }
+  .process-step:nth-child(2) .step-num { animation-delay: 0.4s; }
+  .process-step:nth-child(3) .step-num { animation-delay: 0.8s; }
+  .process-step:nth-child(4) .step-num { animation-delay: 1.2s; }
+  @keyframes stepBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .step-title { font-family: 'Yatra One', cursive; font-size: 1.1rem; color: var(--brown); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+  .step-arrow {
+    position: absolute; right: -12px; top: 20px;
+    font-size: 1.5rem; color: var(--saffron); z-index: 2;
+  }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials { background: linear-gradient(135deg, #3D1500, #1A0A00); }
+  .testimonials .section-title { color: var(--mango-light); }
+  .testimonials .section-desc { color: rgba(255,213,128,0.6); }
+
+  .testimonial-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,149,0,0.2);
+    border-radius: 20px; padding: 1.8rem;
+    position: relative; transition: transform 0.3s;
+  }
+  .testimonial-card:hover { transform: translateY(-5px); border-color: var(--saffron); }
+  .t-quote {
+    font-family: 'Yatra One', cursive;
+    font-size: 4rem; color: var(--saffron); opacity: 0.3;
+    position: absolute; top: 10px; left: 16px; line-height: 1;
+  }
+  .t-text { color: rgba(255,240,200,0.9); line-height: 1.7; margin-bottom: 1.2rem; font-size: 0.95rem; position: relative; z-index: 1; }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; background: rgba(255,149,0,0.2);
+    border: 2px solid var(--saffron);
+  }
+  .t-name { color: var(--mango-light); font-weight: 700; font-size: 0.9rem; }
+  .t-loc { color: rgba(255,213,128,0.5); font-size: 0.78rem; }
+  .t-stars { color: var(--saffron); font-size: 0.85rem; margin-top: 2px; }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    background: linear-gradient(135deg, #FF9500, #E07000);
+    text-align: center; padding: 5rem 2rem;
+  }
+  .cta-section h2 {
+    font-family: 'Yatra One', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #1A0A00; margin-bottom: 0.8rem;
+  }
+  .cta-section p { color: rgba(26,10,0,0.75); font-size: 1.1rem; margin-bottom: 2rem; }
+  .cta-btn {
+    background: #1A0A00; color: var(--mango);
+    font-family: 'Baloo 2', cursive; font-weight: 800;
+    font-size: 1.1rem; padding: 0.9rem 2.5rem;
+    border: none; border-radius: 50px; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 25px rgba(26,10,0,0.4);
+    letter-spacing: 0.5px;
+  }
+  .cta-btn:hover { transform: scale(1.06); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #0D0500; color: rgba(255,213,128,0.6);
+    text-align: center; padding: 2rem;
+    font-size: 0.9rem;
+  }
+  footer .f-logo {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.8rem; color: var(--mango); margin-bottom: 0.5rem;
+  }
+  footer .f-tagline { font-family: 'Kalam', cursive; font-size: 1rem; color: var(--mango-light); margin-bottom: 1rem; }
+  footer .f-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  footer .f-links a { color: rgba(255,213,128,0.6); text-decoration: none; transition: color 0.2s; }
+  footer .f-links a:hover { color: var(--mango); }
+
+  .hero-mango-svg { width: 140px; height: 140px; }
+
+  /* ---- Reveal animations ---- */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-tree { width: 220px; right: -20px; }
+    .step-arrow { display: none; }
+    nav { padding: 0.6rem 1rem; }
+    .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">🥭 Aam<span>wala</span></div>
+  <div class="nav-links">
+    <a href="#about">हमारे बारे में</a>
+    <a href="#menu">Menu</a>
+    <a href="#process">Process</a>
+    <a href="#testimonials">Reviews</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-bg-circle" style="width:600px;height:600px;background:#FF9500;top:-200px;left:-200px;"></div>
+  <div class="hero-bg-circle" style="width:400px;height:400px;background:#FFD580;bottom:-100px;right:-100px;animation-delay:2s;"></div>
+
+  <!-- Mango Tree -->
+  <svg class="hero-tree" viewBox="0 0 320 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="130" y="320" width="60" height="180" rx="8" fill="#5D3A1A" opacity="0.9"/>
+    <rect x="145" y="340" width="8" height="120" rx="4" fill="#3D2010" opacity="0.5"/>
+    <ellipse cx="160" cy="240" rx="130" ry="110" fill="#1B5E20" opacity="0.9"/>
+    <ellipse cx="100" cy="200" rx="90" ry="80" fill="#2E7D32"/>
+    <ellipse cx="220" cy="180" rx="100" ry="85" fill="#2E7D32"/>
+    <ellipse cx="160" cy="140" rx="110" ry="90" fill="#388E3C"/>
+    <ellipse cx="80" cy="150" rx="70" ry="65" fill="#43A047"/>
+    <ellipse cx="240" cy="145" rx="75" ry="68" fill="#43A047"/>
+    <ellipse cx="120" cy="260" rx="18" ry="24" fill="#FF9500"/>
+    <ellipse cx="120" cy="260" rx="10" ry="12" fill="#FFB300" opacity="0.5"/>
+    <line x1="120" y1="236" x2="122" y2="220" stroke="#2E7D32" stroke-width="2"/>
+    <ellipse cx="180" cy="230" rx="16" ry="22" fill="#FF8C00"/>
+    <ellipse cx="180" cy="230" rx="9" ry="11" fill="#FFB300" opacity="0.5"/>
+    <line x1="180" y1="208" x2="182" y2="195" stroke="#2E7D32" stroke-width="2"/>
+    <ellipse cx="210" cy="275" rx="17" ry="23" fill="#FFA000"/>
+    <line x1="210" y1="252" x2="212" y2="238" stroke="#2E7D32" stroke-width="2"/>
+    <ellipse cx="90" cy="225" rx="15" ry="20" fill="#FF9500"/>
+    <line x1="90" y1="205" x2="92" y2="192" stroke="#2E7D32" stroke-width="2"/>
+    <ellipse cx="240" cy="248" rx="16" ry="21" fill="#E65100"/>
+    <line x1="240" y1="227" x2="242" y2="214" stroke="#2E7D32" stroke-width="2"/>
+    <ellipse cx="60" cy="170" rx="30" ry="20" fill="#66BB6A" opacity="0.7" transform="rotate(-25 60 170)"/>
+    <ellipse cx="265" cy="160" rx="30" ry="20" fill="#66BB6A" opacity="0.7" transform="rotate(20 265 160)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Since 1987 • Mumbai's Finest</div>
+
+    <!-- Animated Glass -->
+    <div class="hero-glass-wrap">
+      <svg class="hero-mango-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFD54F"/>
+            <stop offset="100%" style="stop-color:#FF6F00"/>
+          </linearGradient>
+          <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFB300"/>
+            <stop offset="100%" style="stop-color:#E65100"/>
+          </linearGradient>
+        </defs>
+        <path d="M35 30 L25 120 Q25 130 35 130 L105 130 Q115 130 115 120 L105 30 Z" fill="url(#glassGrad)" opacity="0.15" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <path d="M38 55 L28 120 Q28 127 36 127 L104 127 Q112 127 112 120 L102 55 Z" fill="url(#liquidGrad)" opacity="0.9"/>
+        <circle cx="60" cy="90" r="5" fill="rgba(255,255,255,0.3)">
+          <animate attributeName="cy" values="90;60;90" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="80" cy="100" r="3.5" fill="rgba(255,255,255,0.3)">
+          <animate attributeName="cy" values="100;65;100" dur="2.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="50" cy="105" r="4" fill="rgba(255,255,255,0.25)">
+          <animate attributeName="cy" values="105;70;105" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="88" y="10" width="8" height="80" rx="4" fill="rgba(255,255,255,0.5)"/>
+        <rect x="90" y="12" width="3" height="75" rx="2" fill="rgba(255,255,255,0.3)"/>
+        <path d="M38 35 L36 80" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="25" cy="50" rx="16" ry="22" fill="#FFB300" transform="rotate(-20 25 50)"/>
+        <ellipse cx="25" cy="50" rx="8" ry="12" fill="#FF8F00" transform="rotate(-20 25 50)" opacity="0.6"/>
+        <text x="110" y="35" font-size="14" fill="#FFD54F" opacity="0.8">✨</text>
+        <text x="5" y="70" font-size="12" fill="#FFD54F" opacity="0.6">✨</text>
+      </svg>
+    </div>
+
+    <h1>Aamwala<br><span class="accent">Mango Shake</span></h1>
+    <p class="hero-sub">India's Most Loved Roadside Shake 🥭</p>
+    <p class="hero-hindi">ताज़े आम का असली स्वाद • Pure Alphonso Goodness</p>
+
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now 🥭</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll Down</span>
+    <div class="scroll-dot"></div>
+  </div>
+</div>
+
+<!-- MARQUEE STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item"><span class="strip-dot"></span> 100% Fresh Alphonso Mango</span>
+    <span class="strip-item"><span class="strip-dot"></span> No Artificial Colours</span>
+    <span class="strip-item"><span class="strip-dot"></span> Served Chilled Daily</span>
+    <span class="strip-item"><span class="strip-dot"></span> Family Recipe Since 1987</span>
+    <span class="strip-item"><span class="strip-dot"></span> Mumbai's #1 Mango Shake</span>
+    <span class="strip-item"><span class="strip-dot"></span> ताज़गी हर घूंट में</span>
+    <span class="strip-item"><span class="strip-dot"></span> 100% Fresh Alphonso Mango</span>
+    <span class="strip-item"><span class="strip-dot"></span> No Artificial Colours</span>
+    <span class="strip-item"><span class="strip-dot"></span> Served Chilled Daily</span>
+    <span class="strip-item"><span class="strip-dot"></span> Family Recipe Since 1987</span>
+    <span class="strip-item"><span class="strip-dot"></span> Mumbai's #1 Mango Shake</span>
+    <span class="strip-item"><span class="strip-dot"></span> ताज़गी हर घूंट में</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <p class="section-label reveal">Our Story</p>
+  <h2 class="section-title reveal">🏪 Dadi Ma ki Dukaan</h2>
+  <p class="section-desc reveal">Nestled on the streets of Mumbai, our little stall has been serving happiness in a glass since 1987 — made with love, served with pride.</p>
+
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <svg class="big-mango" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="150" cy="185" rx="115" ry="130" fill="#FF9500"/>
+        <ellipse cx="150" cy="185" rx="95" ry="110" fill="#FFB300" opacity="0.6"/>
+        <ellipse cx="120" cy="155" rx="40" ry="50" fill="#FFD54F" opacity="0.4"/>
+        <path d="M140 60 Q150 20 160 60 Q170 90 150 100 Q130 90 140 60Z" fill="#2E7D32"/>
+        <path d="M150 55 Q155 35 152 60" stroke="#1B5E20" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M148 60 Q145 30 155 10 Q165 -5 168 15" stroke="#5D3A1A" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="168" cy="15" rx="25" ry="12" fill="#43A047" transform="rotate(20 168 15)"/>
+        <ellipse cx="180" cy="25" rx="20" ry="10" fill="#66BB6A" transform="rotate(35 180 25)"/>
+        <ellipse cx="195" cy="200" rx="20" ry="15" fill="#E65100" opacity="0.3" transform="rotate(15 195 200)"/>
+        <circle cx="125" cy="190" r="8" fill="#5D3A1A" opacity="0.7"/>
+        <circle cx="175" cy="190" r="8" fill="#5D3A1A" opacity="0.7"/>
+        <path d="M130 215 Q150 232 170 215" stroke="#5D3A1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="220" y="130" font-size="22" opacity="0.8">✨</text>
+        <text x="40" y="150" font-size="18" opacity="0.7">🌿</text>
+        <text x="60" y="260" font-size="16" opacity="0.6">🥭</text>
+        <text x="225" y="270" font-size="16" opacity="0.6">🍃</text>
+      </svg>
+      <div class="about-badge-wrap">
+        <div class="about-badge-inner">
+          <div style="font-size:1.4rem">🏆</div>
+          <div>Best<br>in Town</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <h3>Pure Desi Flavour,<br>Straight from the Heart</h3>
+      <p>Since 1987, our family has been running this humble roadside stall with one simple promise — the most authentic, freshest mango shake in all of Mumbai, made from hand-picked Ratnagiri Alphonso mangoes every single morning.</p>
+      <p>No powder, no artificial flavour — just real mangoes, chilled milk, and a pinch of love. That's the Aamwala secret! आम का असली स्वाद।</p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">35+</div>
+          <div class="stat-lbl">Years of Service</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">500+</div>
+          <div class="stat-lbl">Glasses Daily</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4.9⭐</div>
+          <div class="stat-lbl">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <p class="section-label reveal">Our Menu</p>
+  <h2 class="section-title reveal">🥭 Hamare Specialities</h2>
+  <p class="section-desc reveal">Every glass is made fresh with the finest mangoes — no shortcuts, no compromises.</p>
+
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-badge-hot">🔥 Hot</span>
+      <span class="menu-icon">🥭</span>
+      <div class="menu-name">Classic Aam Shake</div>
+      <div class="menu-desc">Pure Alphonso mango blended with full-fat chilled milk. The OG. The legend.</div>
+      <span class="menu-price">₹ 60</span>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-badge-new">✨ New</span>
+      <span class="menu-icon">🍦</span>
+      <div class="menu-name">Mango Lassi</div>
+      <div class="menu-desc">Thick creamy yogurt whipped with ripe mango pulp and a hint of cardamom.</div>
+      <span class="menu-price">₹ 70</span>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🌴</span>
+      <div class="menu-name">Aam Panna</div>
+      <div class="menu-desc">Traditional raw mango cooler with roasted cumin, mint & a pinch of black salt.</div>
+      <span class="menu-price">₹ 40</span>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-badge-new">✨ New</span>
+      <span class="menu-icon">🧋</span>
+      <div class="menu-name">Mango Rabri Shake</div>
+      <div class="menu-desc">Rich mango shake topped with slow-cooked rabri and crushed pistachios.</div>
+      <span class="menu-price">₹ 90</span>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🍧</span>
+      <div class="menu-name">Mango Kulfi Float</div>
+      <div class="menu-desc">Creamy homemade mango kulfi melting into a frothy cold shake. Pure indulgence!</div>
+      <span class="menu-price">₹ 80</span>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-badge-hot">🔥 Special</span>
+      <span class="menu-icon">👑</span>
+      <div class="menu-name">King's Platter</div>
+      <div class="menu-desc">All three shakes in mini glasses + aam papad. The royal mango experience.</div>
+      <span class="menu-price">₹ 180</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT'S MADE -->
+<section class="process" id="process">
+  <p class="section-label reveal">Made Fresh Daily</p>
+  <h2 class="section-title reveal">🌅 Kaise Banta Hai?</h2>
+  <p class="section-desc reveal">Every morning at 6 AM, fresh Alphonso mangoes arrive from Ratnagiri. Here's how we craft your perfect glass:</p>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">1</div>
+      <div class="step-icon">🥭</div>
+      <div class="step-title">Select Mangoes</div>
+      <div class="step-desc">Hand-picked Alphonso mangoes sourced fresh from Ratnagiri farms every morning</div>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">2</div>
+      <div class="step-icon">🔪</div>
+      <div class="step-title">Peel & Pulp</div>
+      <div class="step-desc">Manually peeled, sliced, and blended into smooth golden pulp with no additives</div>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">3</div>
+      <div class="step-icon">🥛</div>
+      <div class="step-title">Blend with Milk</div>
+      <div class="step-desc">Mixed with chilled full-fat milk in just the right ratio. Family secret proportion!</div>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">4</div>
+      <div class="step-icon">🥤</div>
+      <div class="step-title">Serve Cold</div>
+      <div class="step-desc">Poured into tall chilled glasses, garnished, and served with a warm desi smile 😊</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-label reveal">Log Kya Kehte Hain</p>
+  <h2 class="section-title reveal">❤️ Customer Love</h2>
+  <p class="section-desc reveal">From regular locals to tourists from across India — everyone falls in love with Aamwala!</p>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-card reveal">
+      <div class="t-quote">"</div>
+      <p class="t-text">Yaar, this is the best mango shake I've had in my entire life! No resort, no 5-star hotel comes close. This roadside stall is a GEM. Pure aam ka taste!</p>
+      <div class="t-author">
+        <div class="t-avatar">👨‍💼</div>
+        <div>
+          <div class="t-name">Rajesh Sharma</div>
+          <div class="t-loc">📍 Andheri, Mumbai</div>
+          <div class="t-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="t-quote">"</div>
+      <p class="t-text">Came here on a friend's recommendation and now I visit every week during mango season! The Mango Rabri Shake is absolutely heavenly. 10/10 recommend!</p>
+      <div class="t-author">
+        <div class="t-avatar">👩</div>
+        <div>
+          <div class="t-name">Priya Nair</div>
+          <div class="t-loc">📍 Dadar, Mumbai</div>
+          <div class="t-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="t-quote">"</div>
+      <p class="t-text">We came from Pune just to taste this! My kids absolutely loved the Kulfi Float. Bhaiya ka andaaz aur pyaar dono unique hain. Will definitely be back!</p>
+      <div class="t-author">
+        <div class="t-avatar">👨‍👩‍👧</div>
+        <div>
+          <div class="t-name">Suresh Patel Family</div>
+          <div class="t-loc">📍 Pune, Maharashtra</div>
+          <div class="t-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="reveal">आज ही आइये! 🥭</h2>
+  <p class="reveal">Open daily from 8 AM to 10 PM • Near CST Road, Kurla, Mumbai</p>
+  <button class="cta-btn reveal" onclick="alert('🥭 Aamwala Mango Shake\n📍 Near CST Road, Kurla, Mumbai\n⏰ 8 AM – 10 PM Daily\n📞 +91 98765 43210\n\nAao, ek glass pee ke jao! 😊')">📍 Find Us on Map</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">🥭 Aamwala</div>
+  <div class="f-tagline">हर घूंट में ताज़गी • Freshness in Every Sip</div>
+  <div class="f-links">
+    <a href="#">Menu</a>
+    <a href="#">Our Story</a>
+    <a href="#">Location</a>
+    <a href="#">Contact</a>
+    <a href="#">Instagram</a>
+  </div>
+  <p>© 2026 Aamwala Mango Shake • Mumbai • Made with 🥭 & ❤️</p>
+</footer>
+
+<script>
+  // Floating particles
+  const particlesContainer = document.getElementById('particles');
+  const colors = ['#FF9500', '#FFD580', '#4CAF50', '#FFA000', '#FF6F00'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 20 + 6;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      left: ${Math.random() * 100}%;
+      animation-duration: ${Math.random() * 15 + 10}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    particlesContainer.appendChild(p);
+  }
+
+  // Intersection Observer for scroll reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.dataset.delay = i % 5;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
